@@ -1,0 +1,21 @@
+# Kinematics solver configuration for arm group
+arm_group:
+  kinematics_solver: "kdl_kinematics_plugin/KDLKinematicsPlugin"
+  kinematics_solver_search_resolution: 0.005
+  kinematics_solver_timeout: 0.05
+  kinematics_solver_attempts: 3
+  
+# OMPL planner configuration
+arm_group:
+  planner_plugins:
+    - "ompl_interface/OMPLPlanner"
+  
+  ompl:
+    planning_time_limit: 5.0
+    max_planning_attempts: 10
+  
+    planners:
+      - "RRTConnect"
+      - "RRTstar"
+      - "PRMstar"
+      - "LBTRRT"

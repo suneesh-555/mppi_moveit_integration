@@ -1,0 +1,97 @@
+# MoveIt2 Configuration
+
+# Planning scene monitor
+planning_scene_monitor_options:
+  name: "planning_scene_monitor"
+  robot_description: "robot_description"
+  joint_state_topic: "/joint_states"
+  attached_collision_object_topic: "/attached_collision_object"
+  publish_planning_scene_topic: "/planning_scene"
+  monitored_planning_scene_topic: "/monitored_planning_scene"
+  wait_for_initial_state_timeout: 10.0
+
+# Planning pipelines
+planning_pipelines:
+  pipeline_names: ["ompl"]
+
+# OMPL Planner
+ompl:
+  planning_plugins:
+    - "ompl_interface/OMPLPlanner"
+  
+  request_adapters:
+    - "default_planner_request_adapters/AddTimeParameterization"
+    - "default_planner_request_adapters/FixWorkspaceBounds"
+    - "default_planner_request_adapters/FixStartStateBounds"
+    - "default_planner_request_adapters/FixStartStateCollision"
+    - "default_planner_request_adapters/ResolveConstraintFrames"
+  
+  start_state_max_bounds_error: 0.1
+
+# Move Group configuration
+move_group:
+  allow_trajectory_execution: true
+  allow_approximate_ik: true
+  default_planner_request_planning_time: 5.0
+  
+  # Rviz visualization
+  display_computed_motion: true
+  display_planned_path: true
+
+# Joint Limits
+joint_limits:
+  arm_joint1:
+    has_velocity_limits: true
+    max_velocity: 1.0
+    has_acceleration_limits: true
+    max_acceleration: 2.0
+  arm_joint2:
+    has_velocity_limits: true
+    max_velocity: 1.0
+    has_acceleration_limits: true
+    max_acceleration: 2.0
+  arm_joint3:
+    has_velocity_limits: true
+    max_velocity: 1.0
+    has_acceleration_limits: true
+    max_acceleration: 2.0
+
+# Controllers
+controller_manager_name: "moveit_simple_controller_manager"
+moveit_simple_controller_manager:
+  controller_names:
+    - "arm_controller"
+    - "gripper_controller"
+  
+  arm_controller:
+    type: "position_controllers/JointTrajectoryController"
+    joints:
+      - arm_joint1
+      - arm_joint2
+      - arm_joint3
+    action_ns: follow_joint_trajectory
+    default: true
+  
+  gripper_controller:
+    type: "position_controllers/JointTrajectoryController"
+    joints:
+      - gripper_joint
+    action_ns: follow_joint_trajectory
+    default: true
+
+# Trajectory execution
+trajectory_execution:
+  allowed_execution_duration_scaling: 1.2
+  allowed_goal_duration_margin: 0.5
+  allowed_start_tolerance: 0.01
+  
+# Planning scene
+planning_scene:
+  planning_scene_monitor_options: 
+    name: "planning_scene_monitor"
+    robot_description: "robot_description"
+    joint_state_topic: "/joint_states"
+    attached_collision_object_topic: "/attached_collision_object"
+    publish_planning_scene_topic: "/planning_scene"
+    monitored_planning_scene_topic: "/monitored_planning_scene"
+    wait_for_initial_state_timeout: 10.0
